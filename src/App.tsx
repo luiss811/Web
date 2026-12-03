@@ -12,6 +12,7 @@ import { Contact } from './pages/Contact';
 import { Legal } from './pages/Legal';
 import { AuthPage } from './pages/AuthPage';
 import { AdminUserManagement } from './components/AdminUserManagement';
+import { KanekBridge } from './components/KanekBridge';
 
 interface Particle {
   id: number;
@@ -171,7 +172,8 @@ const AppContent: React.FC = () => {
         <CampaignParticles type={activeCampaign.id as 'gaia' | 'muertos'} />
       )}
       <PointerHighlight />
-      <Header />      
+      <Header />
+      <KanekBridge />
       <main className="flex-grow transition-opacity duration-300 animate-fadeIn relative z-20">
         {renderPage()}
       </main>
