@@ -84,3 +84,12 @@ Para interactuar con las APIs de Google Cloud de manera segura, se ha creado un 
   - **SEO (Posicionamiento)**
 - **Core Web Vitals**: Desglose de los tiempos clave de renderizado (FCP, LCP, TTI, TBT, CLS).
 - **Auditoria**: Un botón en la interfaz permite realizar una auditoría completa del DOM, recalculando las puntuaciones con variaciones aleatorias para fines de demostración en vivo.
+
+
+## Intercambio con Kanek (TV / móvil / PWA)
+
+El componente `KanekBridge` recibe `#kanek=<base64url UTF-8>` o archivos/JSON pegados en el contrato `kanek.catalog.v1`. Presenta solo referencias científicas en memoria; no altera el catálogo comercial ni las cuentas. El fragmento se elimina de la dirección tras leerlo.
+
+Desde **Conectar con Kanek · TV / móvil** se pueden importar datos, revisar referencias y copiar una respuesta para **Campo y web** en Kanek. La ubicación es opcional, no se persiste y solo aparece si fue compartida expresamente. Se validan hasta 100 minerales, límites de campos y archivo de 2 MB; se omiten campos ajenos como tokens o precios. Los textos se renderizan mediante React, sin HTML dinámico.
+
+Validar con Node >=22.12: `npm ci`, `npm run test:kanek`, `npm run build`. La rama `codex/kanek-integration` contiene la implementación para revisión y posterior despliegue en Vercel.
